@@ -1,0 +1,634 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chatonilda "Gorducha" — Perfil Oficial</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&family=Space+Mono:wght@400;700&display=swap');
+
+  :root {
+    --pink-hot: #ff2d78;
+    --pink-bubble: #ff8fc7;
+    --pink-pale: #ffe0ef;
+    --pink-deep: #b8005c;
+    --black: #1a1015;
+    --cream: #fff6fa;
+    --gold: #ffc93c;
+    --lime: #b6ff3c;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--pink-pale);
+    background-image:
+      radial-gradient(circle at 10% 20%, var(--pink-bubble) 0, transparent 18%),
+      radial-gradient(circle at 90% 15%, var(--gold) 0, transparent 12%),
+      radial-gradient(circle at 85% 80%, var(--pink-bubble) 0, transparent 16%),
+      radial-gradient(circle at 5% 85%, var(--lime) 0, transparent 12%);
+    font-family: 'Space Mono', monospace;
+    color: var(--black);
+    overflow-x: hidden;
+  }
+
+  .display { font-family: 'Fredoka', sans-serif; }
+
+  /* HERO */
+  header {
+    position: relative;
+    padding: 60px 20px 80px;
+    text-align: center;
+    background: var(--pink-hot);
+    border-bottom: 8px solid var(--black);
+    overflow: hidden;
+  }
+  header::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: repeating-linear-gradient(45deg, rgba(255,255,255,0.06) 0 20px, transparent 20px 40px);
+  }
+  .badge {
+    display: inline-block;
+    background: var(--gold);
+    color: var(--black);
+    font-family: 'Fredoka', sans-serif;
+    font-weight: 700;
+    padding: 6px 18px;
+    border-radius: 30px;
+    border: 3px solid var(--black);
+    transform: rotate(-4deg);
+    margin-bottom: 20px;
+    font-size: 0.85rem;
+    letter-spacing: 1px;
+  }
+  h1.display {
+    font-size: clamp(2.5rem, 9vw, 5.5rem);
+    color: var(--cream);
+    -webkit-text-stroke: 3px var(--black);
+    text-shadow: 6px 6px 0 var(--black);
+    line-height: 1;
+    margin-bottom: 10px;
+  }
+  .subtitle {
+    font-family: 'Fredoka', sans-serif;
+    font-size: clamp(1.1rem, 3vw, 1.6rem);
+    color: var(--cream);
+    background: var(--pink-deep);
+    display: inline-block;
+    padding: 8px 20px;
+    border-radius: 40px;
+    border: 3px solid var(--black);
+    margin-top: 10px;
+    transform: rotate(1.5deg);
+  }
+
+  .hero-photo-wrap {
+    position: relative;
+    width: 220px;
+    height: 220px;
+    margin: 40px auto 0;
+  }
+  .hero-photo {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 8px solid var(--cream);
+    box-shadow: 0 0 0 8px var(--black), 10px 10px 0 var(--pink-deep);
+  }
+  .hero-photo-wrap .sticker {
+    position: absolute;
+    font-family: 'Fredoka', sans-serif;
+    font-weight: 700;
+    background: var(--lime);
+    border: 3px solid var(--black);
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    top: -10px;
+    right: -30px;
+    transform: rotate(12deg);
+  }
+
+  main { max-width: 900px; margin: 0 auto; padding: 60px 20px; }
+
+  .section-title {
+    font-family: 'Fredoka', sans-serif;
+    font-size: clamp(1.8rem, 5vw, 2.6rem);
+    color: var(--pink-deep);
+    text-align: center;
+    margin-bottom: 10px;
+    -webkit-text-stroke: 1.5px var(--black);
+  }
+  .section-sub {
+    text-align: center;
+    color: var(--black);
+    opacity: 0.7;
+    margin-bottom: 40px;
+    font-size: 0.9rem;
+  }
+
+  /* FATOS */
+  .fatos-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 24px;
+    margin-bottom: 80px;
+  }
+  .fato-card {
+    background: var(--cream);
+    border: 4px solid var(--black);
+    border-radius: 18px;
+    padding: 24px 18px;
+    text-align: center;
+    box-shadow: 6px 6px 0 var(--black);
+    transition: transform 0.15s ease;
+  }
+  .fato-card:hover { transform: translate(-3px,-3px); box-shadow: 9px 9px 0 var(--black); }
+  .fato-emoji { font-size: 2.6rem; display: block; margin-bottom: 10px; }
+  .fato-titulo {
+    font-family: 'Fredoka', sans-serif;
+    font-weight: 700;
+    font-size: 1.1rem;
+    color: var(--pink-deep);
+    margin-bottom: 6px;
+  }
+  .fato-desc { font-size: 0.85rem; opacity: 0.8; }
+
+  /* GALERIA - foto usada 8x com tratamentos diferentes */
+  .galeria-section { margin-bottom: 80px; }
+  .galeria-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 20px;
+  }
+  .galeria-item {
+    position: relative;
+    border: 4px solid var(--black);
+    border-radius: 14px;
+    overflow: hidden;
+    aspect-ratio: 1;
+    background: var(--black);
+  }
+  .galeria-item img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .galeria-caption {
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    background: var(--pink-hot);
+    color: var(--cream);
+    font-family: 'Fredoka', sans-serif;
+    font-weight: 700;
+    font-size: 0.75rem;
+    text-align: center;
+    padding: 5px 4px;
+    border-top: 3px solid var(--black);
+  }
+  .filtro-mole { filter: saturate(2) hue-rotate(300deg) brightness(1.1); }
+  .filtro-raiva { filter: contrast(1.5) saturate(1.8) sepia(0.3) hue-rotate(-20deg); }
+  .filtro-sono { filter: grayscale(0.7) brightness(0.75) contrast(1.1); }
+  .filtro-fofa { filter: saturate(1.6) brightness(1.15) blur(0.3px); border-radius: 50%; }
+  .filtro-vilã { filter: grayscale(1) contrast(1.6) brightness(0.65); }
+  .filtro-neon { filter: saturate(3) hue-rotate(120deg) brightness(1.2); }
+  .filtro-choque { filter: invert(0.15) saturate(1.5) contrast(1.3); }
+  .filtro-classico { filter: sepia(0.5) contrast(1.1); }
+  .rotA { transform: rotate(-4deg); }
+  .rotB { transform: rotate(3deg); }
+  .rotC { transform: rotate(-2deg); }
+
+  /* CURRICULO */
+  .curriculo {
+    background: var(--black);
+    color: var(--cream);
+    border-radius: 22px;
+    padding: 40px 30px;
+    margin-bottom: 80px;
+    position: relative;
+    box-shadow: 10px 10px 0 var(--pink-deep);
+  }
+  .curriculo .section-title { color: var(--lime); -webkit-text-stroke: 1px var(--black); }
+  .curriculo .section-sub { color: var(--cream); opacity: 0.6; }
+  .cv-item {
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+    padding: 16px 0;
+    border-bottom: 2px dashed rgba(255,255,255,0.2);
+  }
+  .cv-item:last-child { border-bottom: none; }
+  .cv-tag {
+    font-family: 'Fredoka', sans-serif;
+    font-weight: 700;
+    background: var(--gold);
+    color: var(--black);
+    padding: 4px 12px;
+    border-radius: 8px;
+    font-size: 0.75rem;
+    white-space: nowrap;
+    flex-shrink: 0;
+    margin-top: 3px;
+  }
+  .cv-texto { font-size: 0.95rem; line-height: 1.5; }
+  .cv-texto b { color: var(--pink-bubble); }
+
+  /* QUIZ */
+  .quiz-section {
+    background: var(--cream);
+    border: 5px solid var(--black);
+    border-radius: 24px;
+    padding: 40px 24px;
+    box-shadow: 10px 10px 0 var(--gold);
+  }
+  #quiz-start {
+    text-align: center;
+  }
+  .quiz-btn {
+    font-family: 'Fredoka', sans-serif;
+    font-weight: 700;
+    font-size: 1.1rem;
+    background: var(--pink-hot);
+    color: var(--cream);
+    border: 4px solid var(--black);
+    padding: 14px 32px;
+    border-radius: 40px;
+    cursor: pointer;
+    box-shadow: 5px 5px 0 var(--black);
+    transition: all 0.12s ease;
+  }
+  .quiz-btn:hover { transform: translate(-2px,-2px); box-shadow: 7px 7px 0 var(--black); }
+  .quiz-btn:active { transform: translate(3px,3px); box-shadow: 0 0 0 var(--black); }
+
+  #quiz-body { display: none; }
+  .quiz-question { display: none; }
+  .quiz-question.active { display: block; animation: pop 0.25s ease; }
+  @keyframes pop { from { opacity:0; transform: scale(0.9);} to {opacity:1; transform: scale(1);} }
+  .quiz-question p.pergunta {
+    font-family: 'Fredoka', sans-serif;
+    font-weight: 700;
+    font-size: 1.3rem;
+    color: var(--pink-deep);
+    margin-bottom: 20px;
+    text-align: center;
+  }
+  .quiz-opcoes { display: flex; flex-direction: column; gap: 12px; }
+  .opcao-btn {
+    font-family: 'Space Mono', monospace;
+    text-align: left;
+    background: var(--pink-pale);
+    border: 3px solid var(--black);
+    border-radius: 14px;
+    padding: 14px 18px;
+    cursor: pointer;
+    font-size: 0.95rem;
+    transition: all 0.12s ease;
+  }
+  .opcao-btn:hover { background: var(--pink-bubble); transform: translateX(4px); }
+
+  #quiz-resultado { display: none; text-align: center; }
+  .resultado-emoji { font-size: 4rem; display: block; margin-bottom: 10px; }
+  .resultado-titulo {
+    font-family: 'Fredoka', sans-serif;
+    font-weight: 700;
+    font-size: 1.8rem;
+    color: var(--pink-deep);
+    margin-bottom: 14px;
+  }
+  .resultado-texto { font-size: 0.95rem; line-height: 1.6; margin-bottom: 24px; }
+  .progress-bar {
+    height: 10px;
+    background: var(--pink-pale);
+    border: 2px solid var(--black);
+    border-radius: 10px;
+    overflow: hidden;
+    margin-bottom: 24px;
+  }
+  .progress-fill {
+    height: 100%;
+    background: var(--pink-hot);
+    width: 0%;
+    transition: width 0.3s ease;
+  }
+
+  footer {
+    text-align: center;
+    padding: 40px 20px;
+    font-size: 0.8rem;
+    opacity: 0.6;
+  }
+
+  .support-note {
+    max-width: 700px;
+    margin: 0 auto 40px;
+    background: var(--pink-pale);
+    border: 2px dashed var(--pink-deep);
+    border-radius: 14px;
+    padding: 16px 20px;
+    font-size: 0.78rem;
+    text-align: center;
+    color: var(--black);
+    opacity: 0.75;
+  }
+
+  @media (max-width: 480px) {
+    .cv-item { flex-direction: column; gap: 6px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <span class="badge">✧ PERFIL VERIFICADO ✧</span>
+  <h1 class="display">CHATONILDA</h1>
+  <div class="subtitle">alcunha oficial: "Gorducha" 🐷💗</div>
+  <div class="hero-photo-wrap">
+    <img class="hero-photo" src="10.jpeg" alt="Foto oficial">
+    <span class="sticker">real</span>
+  </div>
+</header>
+
+<main>
+
+  <section>
+    <h2 class="section-title">Ficha Técnica</h2>
+    <p class="section-sub"></p>
+    <div class="fatos-grid">
+      <div class="fato-card">
+        <span class="fato-emoji">🗣️</span>
+        <div class="fato-titulo">Nível: Chata</div>
+        <div class="fato-desc">Fala mais que político em ano eleitoral.</div>
+      </div>
+      <div class="fato-card">
+        <span class="fato-emoji">💨</span>
+        <div class="fato-titulo">Peidoreira Oficial</div>
+        <div class="fato-desc">Some peido é seu, não é meu.</div>
+      </div>
+      <div class="fato-card">
+        <span class="fato-emoji">💩</span>
+        <div class="fato-titulo">Cagona Certificada</div>
+        <div class="fato-desc">Banheiro ocupado é sinônimo dela lá dentro.</div>
+      </div>
+      <div class="fato-card">
+        <span class="fato-emoji">🍔</span>
+        <div class="fato-titulo">Buchuda</div>
+        <div class="fato-desc">Geladeira treme quando ela chega perto.</div>
+      </div>
+      <div class="fato-card">
+        <span class="fato-emoji">🎭</span>
+        <div class="fato-titulo">Estragada</div>
+        <div class="fato-desc">Mimada desde o berço, hoje profissional.</div>
+      </div>
+      <div class="fato-card">
+        <span class="fato-emoji">📉</span>
+        <div class="fato-titulo">0 em Português</div>
+        <div class="fato-desc">Recorde escolar nunca superado.</div>
+      </div>
+    </div>
+  </section>
+
+ <section class="galeria-section">
+  <h2 class="section-title">Galeria Oficial</h2>
+  <p class="section-sub"></p>
+
+  <div class="galeria-grid">
+    <div class="galeria-item rotA">
+      <img src="1.jpeg" alt="" onclick="abrirImagem(this.src)">
+      <div class="galeria-caption">modo mole 🍬</div>
+    </div>
+
+    <div class="galeria-item rotB">
+      <img src="6.jpeg" alt="" onclick="abrirImagem(this.src)">
+      <div class="galeria-caption">modo raiva 😤</div>
+    </div>
+
+    <div class="galeria-item rotC">
+      <img src="3.jpeg" alt="" onclick="abrirImagem(this.src)">
+      <div class="galeria-caption">modo sono 💤</div>
+    </div>
+
+    <div class="galeria-item rotA">
+      <img src="2.jpeg" alt="" onclick="abrirImagem(this.src)">
+      <div class="galeria-caption">modo fofa (raro) 🥹</div>
+    </div>
+
+    <div class="galeria-item rotB">
+      <img src="4.jpeg" alt="" onclick="abrirImagem(this.src)">
+      <div class="galeria-caption">modo vilã 🖤</div>
+    </div>
+
+    <div class="galeria-item rotC">
+      <img src="8.jpeg" alt="" onclick="abrirImagem(this.src)">
+      <div class="galeria-caption">modo balada 🪩</div>
+    </div>
+
+    <div class="galeria-item rotA">
+      <img src="11.jpeg" alt="" onclick="abrirImagem(this.src)">
+      <div class="galeria-caption">modo choque 😳</div>
+    </div>
+
+    <div class="galeria-item rotB">
+      <img src="7.jpeg" alt="" onclick="abrirImagem(this.src)">
+      <div class="galeria-caption">modo clássico 📻</div>
+    </div>
+  </div>
+</section>
+
+<!-- Lightbox -->
+<div id="lightbox" onclick="fecharImagem()">
+  <span class="fechar">&times;</span>
+  <img id="imagemGrande" src="">
+</div>
+<script>
+function abrirImagem(src){
+    document.getElementById("imagemGrande").src = src;
+    document.getElementById("lightbox").style.display = "flex";
+}
+
+function fecharImagem(){
+    document.getElementById("lightbox").style.display = "none";
+}
+
+// Fecha com a tecla ESC
+document.addEventListener("keydown", function(e){
+    if(e.key === "Escape"){
+        fecharImagem();
+    }
+});
+
+// Impede que clicar na imagem feche o lightbox
+document.getElementById("imagemGrande").addEventListener("click", function(e){
+    e.stopPropagation();
+});
+</script>
+
+  <section class="curriculo">
+    <h2 class="section-title">Currículo dos Podres</h2>
+    <p class="section-sub">experiência comprovada, referências disponíveis sob consulta</p>
+
+    <div class="cv-item">
+      <span class="cv-tag">EDUCAÇÃO</span>
+      <p class="cv-texto">Tirou <b>0 em português</b> e ainda assim acha que sabe escrever.</p>
+    </div>
+    <div class="cv-item">
+      <span class="cv-tag">HABILIDADE</span>
+      <p class="cv-texto">Especialista em estragar qualque conversa. <b>Chatice nível PhD.</b></p>
+    </div>
+    <div class="cv-item">
+      <span class="cv-tag">ESPECIALIDADE</span>
+      <p class="cv-texto">Solta um <b>peido silencioso</b> e sai andando como se nada tivesse acontecido.</p>
+    </div>
+    <div class="cv-item">
+      <span class="cv-tag">RECORDE</span>
+      <p class="cv-texto">Já passou tanto tempo no banheiro que a família cogitou <b>chamar os bombeiros.</b></p>
+    </div>
+    <div class="cv-item">
+      <span class="cv-tag">APETITE</span>
+      <p class="cv-texto">Onde tem comida, ela chega primeiro. <b>Buchuda de plantão.</b></p>
+    </div>
+    <div class="cv-item">
+      <span class="cv-tag">TEMPERAMENTO</span>
+      <p class="cv-texto">Mimada desde pequena, hoje formada e reformada em <b>estragação.</b></p>
+    </div>
+  </section>
+
+  <section class="quiz-section">
+    <div id="quiz-start">
+      <h2 class="section-title">Quiz Oficial</h2>
+      <p class="section-sub">Você é tão Chatonilda quanto ela? Descubra agora.</p>
+      <button class="quiz-btn" onclick="iniciarQuiz()">Começar o teste 🐷</button>
+    </div>
+
+    <div id="quiz-body">
+      <div class="progress-bar"><div class="progress-fill" id="progress-fill"></div></div>
+
+      <div class="quiz-question active" data-q="0">
+        <p class="pergunta">Alguém está usando o banheiro há 40 minutos. Você pensa:</p>
+        <div class="quiz-opcoes">
+          <button class="opcao-btn" onclick="responder(3)">"Só pode ser ela de novo"</button>
+          <button class="opcao-btn" onclick="responder(1)">Vou bater na porta</button>
+          <button class="opcao-btn" onclick="responder(2)">Uso o outro banheiro e sigo a vida</button>
+        </div>
+      </div>
+
+      <div class="quiz-question" data-q="1">
+        <p class="pergunta">Tem comida boa na geladeira. Quanto tempo ela demora pra sumir?</p>
+        <div class="quiz-opcoes">
+          <button class="opcao-btn" onclick="responder(3)">Menos de 1 hora</button>
+          <button class="opcao-btn" onclick="responder(2)">Um dia, no máximo</button>
+          <button class="opcao-btn" onclick="responder(1)">Ela nem gosta de comer</button>
+        </div>
+      </div>
+
+      <div class="quiz-question" data-q="2">
+        <p class="pergunta">Na prova de português ela tirou:</p>
+        <div class="quiz-opcoes">
+          <button class="opcao-btn" onclick="responder(3)">Zero, e ainda reclamou da prova</button>
+          <button class="opcao-btn" onclick="responder(2)">Nota baixa, mas tentou</button>
+          <button class="opcao-btn" onclick="responder(1)">Foi bem, na verdade</button>
+        </div>
+      </div>
+
+      <div class="quiz-question" data-q="3">
+        <p class="pergunta">Ela solta um peido em público. A reação dela é:</p>
+        <div class="quiz-opcoes">
+          <button class="opcao-btn" onclick="responder(3)">Finge que não foi ela, olhando pro lado</button>
+          <button class="opcao-btn" onclick="responder(2)">Ri e assume na cara dura</button>
+          <button class="opcao-btn" onclick="responder(1)">Fica super sem graça</button>
+        </div>
+      </div>
+
+      <div class="quiz-question" data-q="4">
+        <p class="pergunta">Alguém discorda dela. O que rola?</p>
+        <div class="quiz-opcoes">
+          <button class="opcao-btn" onclick="responder(3)">Discussão de 40 minutos sobre nada</button>
+          <button class="opcao-btn" onclick="responder(2)">Ela reclama um pouco e desiste</button>
+          <button class="opcao-btn" onclick="responder(1)">Ela concorda numa boa</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="quiz-resultado">
+      <span class="resultado-emoji" id="res-emoji">🐷</span>
+      <div class="resultado-titulo" id="res-titulo"></div>
+      <p class="resultado-texto" id="res-texto"></p>
+      <button class="quiz-btn" onclick="reiniciarQuiz()">Fazer de novo</button>
+    </div>
+  </section>
+
+  <p class="support-note">
+    
+  </p>
+
+  <footer>
+    
+  </footer>
+
+</main>
+
+<script>
+  let pontuacao = 0;
+  let perguntaAtual = 0;
+  const totalPerguntas = 5;
+
+  function iniciarQuiz() {
+    document.getElementById('quiz-start').style.display = 'none';
+    document.getElementById('quiz-body').style.display = 'block';
+    atualizarProgresso();
+  }
+
+  function atualizarProgresso() {
+    const pct = (perguntaAtual / totalPerguntas) * 100;
+    document.getElementById('progress-fill').style.width = pct + '%';
+  }
+
+  function responder(pontos) {
+    pontuacao += pontos;
+    const atual = document.querySelector('.quiz-question[data-q="' + perguntaAtual + '"]');
+    atual.classList.remove('active');
+    perguntaAtual++;
+
+    if (perguntaAtual < totalPerguntas) {
+      document.querySelector('.quiz-question[data-q="' + perguntaAtual + '"]').classList.add('active');
+      atualizarProgresso();
+    } else {
+      atualizarProgresso();
+      mostrarResultado();
+    }
+  }
+
+  function mostrarResultado() {
+    document.getElementById('quiz-body').style.display = 'none';
+    document.getElementById('quiz-resultado').style.display = 'block';
+
+    let emoji, titulo, texto;
+    if (pontuacao >= 13) {
+      emoji = '👑🐷';
+      titulo = 'Você É a Chatonilda';
+      texto = 'Nível máximo de chatice, peidos silenciosos e apetite voraz. Vocês duas deveriam ter um reality show só de vocês brigando por comida.';
+    } else if (pontuacao >= 8) {
+      emoji = '🐽';
+      titulo = 'Meio Chatonilda';
+      texto = 'Você tem um pouco do espírito dela, mas ainda consegue sair do banheiro em menos de 40 minutos. Continue praticando.';
+    } else {
+      emoji = '😇';
+      titulo = 'Você é a Pessoa Normal da Família';
+      texto = 'Parabéns, você é o oposto dela. Aproveita pra mandar esse resultado pra ela como prova.';
+    }
+
+    document.getElementById('res-emoji').textContent = emoji;
+    document.getElementById('res-titulo').textContent = titulo;
+    document.getElementById('res-texto').textContent = texto;
+  }
+
+  function reiniciarQuiz() {
+    pontuacao = 0;
+    perguntaAtual = 0;
+    document.getElementById('quiz-resultado').style.display = 'none';
+    document.getElementById('quiz-start').style.display = 'block';
+    document.querySelectorAll('.quiz-question').forEach(q => q.classList.remove('active'));
+    document.querySelector('.quiz-question[data-q="0"]').classList.add('active');
+  }
+</script>
+
+</body>
+</html>
